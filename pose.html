@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live AI Knee Angle</title>
+<style>
+:root{--navy:#0b1f6b;--saff:#f28c1e;--grn:#138808}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b1022;color:#fff;font:16px/1.45 system-ui,'Segoe UI',sans-serif}
+.tri{height:5px;background:linear-gradient(90deg,var(--saff) 0 33.3%,#fff 33.3% 66.6%,var(--grn) 66.6%)}
+header{padding:12px 16px}
+h1{margin:0;font-size:22px}
+p{margin:6px 0;color:#c8cee6;font-size:14.5px}
+.stage{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:3/4;background:#000;overflow:hidden}
+video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video{transform:scaleX(var(--mirror,1))}canvas{transform:scaleX(var(--mirror,1))}
+.hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.pill{background:rgba(11,31,107,.85);border-radius:14px;padding:8px 14px;text-align:center}
+.pill b{display:block;font-size:34px;line-height:1}
+.pill span{font-size:12.5px;opacity:.9}
+.msg{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.65);border-radius:12px;padding:10px 12px;font-size:14.5px;text-align:center}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px 16px}
+button{min-height:46px;padding:0 18px;border-radius:24px;border:0;font:600 16px system-ui,sans-serif;background:#fff;color:var(--navy);cursor:pointer}
+button.go{background:var(--saff);color:#fff}
+button:focus-visible{outline:3px solid var(--saff);outline-offset:2px}
+.foot{max-width:720px;margin:0 auto;padding:4px 16px 24px}
+a{color:#ffc98a}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<header>
+ <h1>Live AI: knee angle and squat counter</h1>
+ <p>A pose-estimation neural network finds 33 body landmarks in each camera frame. We use hip, knee and ankle to measure your knee angle, the way a tele-physiotherapy app could check a home exercise.</p>
+</header>
+<div class="stage" id="stage">
+ <video id="v" playsinline muted></video>
+ <canvas id="c"></canvas>
+ <div class="hud"><div class="pill"><b id="ang">–</b><span>knee angle (°)</span></div><div class="pill"><b id="reps">0</b><span>squats</span></div></div>
+ <div class="msg" id="msg">Tap "Start camera". Stand side-on, whole body in view, about 2 m away.</div>
+</div>
+<div class="bar"><button class="go" id="start">Start camera</button><button id="flip">Switch camera</button><button id="reset">Reset count</button></div>
+<div class="foot">
+ <p>Privacy: all processing happens on this phone. No video or image leaves the device.</p>
+ <p>Demonstration only, not a clinical measurement. Model: MediaPipe Pose Landmarker (Google), running in the browser.</p>
+ <p><a href="index.html">← Back to the poster companion</a></p>
+</div>
+<script type="module">
+const V='0.10.14';
+const msg=document.getElementById('msg'),vid=document.getElementById('v'),cv=document.getElementById('c'),cx=cv.getContext('2d');
+const angEl=document.getElementById('ang'),repEl=document.getElementById('reps');
+let lm=null,stream=null,facing='user',reps=0,down=false,running=false,lastT=-1;
+const say=t=>msg.textContent=t;
+async function load(){
+ say('Loading the AI model (about 6 MB)…');
+ const {PoseLandmarker,FilesetResolver}=await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${V}/vision_bundle.mjs`);
+ const fs=await FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${V}/wasm`);
+ const opts=d=>({baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1});
+ try{lm=await PoseLandmarker.createFromOptions(fs,opts('GPU'))}catch(e){lm=await PoseLandmarker.createFromOptions(fs,opts('CPU'))}
+}
+async function cam(){
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:720},height:{ideal:960}},audio:false});
+ vid.srcObject=stream;await vid.play();
+ document.getElementById('stage').style.setProperty('--mirror',facing==='user'?-1:1);
+}
+const ang=(a,b,c)=>{const ab=[a.x-b.x,a.y-b.y],cb=[c.x-b.x,c.y-b.y];const d=(ab[0]*cb[0]+ab[1]*cb[1])/(Math.hypot(...ab)*Math.hypot(...cb)||1);return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI};
+const EDGES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32]];
+function loop(){
+ if(!running)return;
+ if(vid.readyState>=2&&vid.currentTime!==lastT){
+  lastT=vid.currentTime;
+  cv.width=vid.videoWidth;cv.height=vid.videoHeight;
+  const r=lm.detectForVideo(vid,performance.now());
+  cx.clearRect(0,0,cv.width,cv.height);
+  const p=r.landmarks&&r.landmarks[0];
+  if(p){
+   const W=cv.width,H=cv.height;
+   cx.lineWidth=Math.max(3,W/160);cx.strokeStyle='rgba(255,255,255,.85)';
+   EDGES.forEach(([a,b])=>{cx.beginPath();cx.moveTo(p[a].x*W,p[a].y*H);cx.lineTo(p[b].x*W,p[b].y*H);cx.stroke()});
+   const L=[23,25,27],R=[24,26,28];
+   const vis=s=>s.reduce((t,i)=>t+(p[i].visibility||0),0);
+   const s=vis(L)>=vis(R)?L:R;
+   const k=ang(p[s[0]],p[s[1]],p[s[2]]);
+   s.forEach(i=>{cx.beginPath();cx.fillStyle=i===s[1]?'#f28c1e':'#138808';cx.arc(p[i].x*W,p[i].y*H,Math.max(7,W/70),0,7);cx.fill()});
+   if(vis(s)/3>.5){
+    angEl.textContent=Math.round(k);
+    if(k<100&&!down){down=true}
+    if(k>160&&down){down=false;reps++;repEl.textContent=reps;if(navigator.vibrate)navigator.vibrate(60)}
+    say(k<100?'Good depth. Now stand up.':k>160?'Standing. Squat down slowly.':'Keep going…');
+   }else say('Step back so your hip, knee and ankle are visible.');
+  }else{angEl.textContent='–';say('No person found. Stand side-on, whole body in view.')}
+ }
+ requestAnimationFrame(loop);
+}
+document.getElementById('start').addEventListener('click',async e=>{
+ const b=e.currentTarget;b.disabled=true;
+ try{if(!lm)await load();await cam();running=true;say('Tracking… stand side-on and squat.');loop();b.textContent='Running';}
+ catch(err){b.disabled=false;say(err&&err.name==='NotAllowedError'?'Camera permission was refused. Allow the camera in your browser settings and try again.':'Could not start: '+(err&&err.message||err)+'. Open this page in Chrome or Safari over https.')}
+});
+document.getElementById('flip').addEventListener('click',async()=>{facing=facing==='user'?'environment':'user';if(running){try{await cam()}catch(e){say('Could not switch camera.')}}});
+document.getElementById('reset').addEventListener('click',()=>{reps=0;down=false;repEl.textContent='0'});
+</script>
+</body>
+</html>

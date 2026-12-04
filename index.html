@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Vision One Mission</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&family=Hind:wght@400;500;600&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, formal: the phone companion a judge opens from the poster's QR
+   IDEA the poster folded into a pocket booklet you can tap
+   PICTURE live pooled-effects strip that switches between the two comparisons
+   COLOUR white, chakra navy, saffron and India green rules, data blue
+   TYPE Mukta + Hind, Noto Sans Tamil for Tamil
+   LAYOUT one column, phone first; widens to two columns above 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1022);--ink:light-dark(#141a33,#e9ecf6);--ink2:light-dark(#4d5470,#a9b0c8);--navy:light-dark(#0b1f6b,#a9bcff);--saff:#f28c1e;--grn:light-dark(#138808,#4cc23f);--blue:light-dark(#257de0,#5aa2f0);--line:light-dark(#e1e5ef,#263056);--tint:light-dark(#f4f6fb,#151c38);--card:light-dark(#fff,#111733)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Hind,'Noto Sans Tamil',system-ui,sans-serif;overflow-x:clip}
+.tri{height:6px;background:linear-gradient(90deg,var(--saff) 0 33.3%,#fff 33.3% 66.6%,var(--grn) 66.6%)}
+.band{padding:28px max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2{font-family:Mukta,'Noto Sans Tamil',sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,52px);font-weight:800;color:var(--navy)}
+h2{font-size:clamp(24px,5.5vw,32px);font-weight:800;color:var(--navy);margin-bottom:8px}
+.sub{font:600 18px/1.35 Mukta,'Noto Sans Tamil',sans-serif;margin:10px 0 6px}
+.meta{color:var(--ink2);font-size:15px}
+.langs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+button{font:600 16px Hind,sans-serif;min-height:44px;padding:0 16px;border-radius:24px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--saff);outline-offset:2px}
+.listen{border-color:var(--saff);color:var(--saff)}
+.take{margin-top:18px;border-left:6px solid var(--saff);background:var(--tint);border-radius:12px;padding:14px 16px;font:700 19px/1.4 Mukta,'Noto Sans Tamil',sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats div{background:var(--tint);border-radius:14px;padding:12px 8px;text-align:center}
+.stats b{display:block;font:800 clamp(26px,7vw,36px)/1 Mukta,sans-serif;color:var(--navy)}
+.stats span{font-size:13.5px;color:var(--ink2);line-height:1.2;display:block;margin-top:4px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.fig{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.4em;align-items:center;gap:8px;font-size:14.5px;padding:3px 0}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.trk{position:relative;height:22px}
+.trk .z{position:absolute;top:0;bottom:0;width:2px;background:var(--ink2);opacity:.5}
+.trk .d{position:absolute;top:5px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%}
+.pool{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600}
+.pool .ci{position:absolute;top:9px;height:5px;border-radius:3px}
+.pool .dm{position:absolute;top:2px;width:18px;height:18px;margin-left:-9px;transform:rotate(45deg)}
+.axisl{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin:8px 0 0 calc(9.5em + 8px);margin-right:calc(3.4em + 8px)}
+.verdict{margin-top:12px;font:700 18px/1.35 Mukta,sans-serif}
+.tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.tile{aspect-ratio:1/1;font-size:12px!important;font-weight:600!important;border-radius:6px;background:light-dark(#eff1f6,#1b2346);border:0;padding:2px;min-height:0;font:500 9.5px/1.05 Hind,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;border-radius:6px}
+.tile b{font:800 16px/1 Mukta,sans-serif}
+.tile.n1{background:#cce3fd;color:#141a33}.tile.n2{background:#338ced;color:#fff}.tile.n4{background:#1b64be;color:#fff}
+.tile.gap{outline:2px dashed #dc3c3d;outline-offset:-2px}
+.tile.e{visibility:hidden}
+.tile i{position:absolute;right:2px;bottom:2px;width:9px;height:9px;border-radius:50%;background:var(--saff)}
+.tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--saff)}
+.info{margin-top:12px;min-height:5.5em;background:var(--tint);border-radius:12px;padding:12px 14px;font-size:15.5px}
+.info b{color:var(--navy)}
+.mx{position:relative;height:330px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(90deg,transparent 50%,transparent 50%)}
+.mq{position:absolute;width:50%;height:50%;font:700 11px Mukta,sans-serif;color:var(--ink2);padding:6px 8px}
+.mq.a{left:0;top:0;background:light-dark(#eef4fd,#16203f)}.mq.b{left:50%;top:0;background:light-dark(#e9f6ee,#132a24);text-align:right}.mq.c{left:0;top:50%;background:light-dark(#f3f0fb,#1d1838);display:flex;align-items:flex-end}.mq.d{left:50%;top:50%;background:light-dark(#fdf3e7,#2a1e10);display:flex;align-items:flex-end;justify-content:flex-end}
+.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--navy);border:3px solid var(--bg);padding:0;min-height:0}
+.dot.hl{background:var(--blue);width:32px;height:32px;margin:-16px 0 0 -16px}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--saff)}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-top:6px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--navy);color:#fff;border-radius:18px;padding:18px;text-decoration:none;margin-top:6px}
+.cta b{font:800 22px/1.1 Mukta,sans-serif;display:block}
+.cta span{font-size:15px;opacity:.9}
+.cta svg{flex:none;width:58px;height:58px}
+.close{background:var(--navy);color:#fff;text-align:center}
+.close p{font:700 21px/1.35 Mukta,'Noto Sans Tamil',sans-serif;max-width:30ch;margin:10px auto}
+.flag{width:84px;display:block;margin:0 auto}
+.small{font-size:13.5px;color:var(--ink2)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border:1.5px solid currentColor;border-radius:20px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.cp{color:#b06000}
+@media(min-width:900px){.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<header class="band"><div class="wrap">
+ <p class="meta">INCPT 2026 · 12th International Conference of Physical Therapy · AIIMS New Delhi</p>
+ <h1>One Vision · One Mission</h1>
+ <p class="sub" data-t="title">Revolutionising Care Through Tele-Physiotherapy: Empowering Communities, Building Inclusive Health</p>
+ <p class="meta">Jaivanth J., MPT (Paediatrics) · College of Physiotherapy, Sri Ramakrishna Institute of Paramedical Sciences, Coimbatore</p>
+ <div class="langs" role="group" aria-label="Language">
+  <button id="l-en" aria-pressed="true" data-l="en">English</button><button id="l-hi" aria-pressed="false" data-l="hi">हिन्दी</button><button id="l-ta" aria-pressed="false" data-l="ta">தமிழ்</button><button id="listen" class="listen">▶ Listen</button>
+ </div>
+ <p class="take" data-t="take">Tele-physiotherapy works as well as clinic care, and better than usual care.</p>
+ <div class="stats"><div><b>60</b><span>studies</span></div><div><b>36</b><span>RCTs</span></div><div><b>~6,400</b><span>patients</span></div><div><b>16</b><span>countries</span></div><div><b>16</b><span>from India</span></div><div><b>3</b><span>rural Indian studies</span></div></div>
+</div></header>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+ <h2>Tap to see every trial</h2>
+ <p class="small">Each dot is one randomised trial (Hedges g). Right of the line favours tele-physiotherapy. Diamond = pooled result with 95% CI.</p>
+ <div class="seg" role="group" aria-label="Comparison">
+  <button id="c-f2f" aria-pressed="true">vs face-to-face</button><button id="c-uc" aria-pressed="false">vs usual care</button>
+ </div>
+ <div class="seg" role="group" aria-label="Outcome" style="margin-top:-4px">
+  <button id="o-pain" aria-pressed="true">Pain</button><button id="o-fun" aria-pressed="false">Function</button>
+ </div>
+ <div class="fig"><div id="forest"></div><div class="axisl"><span>−1.5</span><span>0</span><span>+1.5</span></div><p class="verdict" id="verdict"></p></div>
+ <p class="small">Certainty of evidence: low (unblinded exercise trials, heterogeneity). Interim update: 85 of 178 full texts assessed.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>India: tap a state</h2>
+  <p class="small">Schematic tile map with state codes (not to scale). Number = included studies; orange dot = rural study; red dashed = high-need state with no evidence.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="info" id="stinfo"><b>Tap any state.</b> 68.8% of Indians are rural (Census 2011), yet only 3 of 16 Indian studies were rural, and none was a randomised trial.</div>
+ </div>
+ <div>
+  <h2>Reach × Readiness <span class="tag cp">Conceptual</span></h2>
+  <p class="small">How ready each technology is (left to right) and how reachable it is in rural India (bottom to top). Tap a dot.</p>
+  <div class="mx" id="mx"><div class="mq a">PILOT &amp; ADAPT</div><div class="mq b">SCALE NOW</div><div class="mq c">RESEARCH PRIORITY</div><div class="mq d">MAKE AFFORDABLE</div></div>
+  <div class="ax"><span>Experimental</span><span>Emerging</span><span>Established</span></div>
+  <div class="info" id="mxinfo"><b>Tap a technology.</b> Blue dots are supported by this review.</div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>See the AI work, on your own phone</h2>
+ <p>A convolutional neural network (CNN) can read your body from the camera. Point your phone at yourself, side-on, and it measures your knee angle and counts squats, in real time.</p>
+ <a class="cta" href="pose.html"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="16" y="4" width="32" height="56" rx="6"/><circle cx="32" cy="18" r="3" fill="#f28c1e" stroke="none"/><path d="M32 22v12M24 27h16M32 34l-6 12M32 34l6 12"/><circle cx="32" cy="34" r="2" fill="#f28c1e" stroke="none"/></svg><div><b>Try the live AI demo</b><span>Runs entirely on your phone. No video is uploaded.</span></div></a>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Who supervises the machine?</h2>
+ <p>On 9 September 2026 the US agency ARPA-H launched ADVOCATE, funding agentic AI for heart-failure care together with a supervisory AI "overseer" and rural deployment. Our proposal for rehabilitation: every AI suggestion passes input and output checks and a green, amber or red risk tier, and <b>the physiotherapist makes the final decision</b>.</p>
+ <p><b>Three asks:</b> tele-physiotherapy in Ayushman Arogya Mandir primary care centres · rural trials in UP, Bihar, MP, Rajasthan and Odisha · AI only under physiotherapist supervision.</p>
+</div></section>
+
+<section class="band close"><div class="wrap">
+ <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Flag of India"><rect width="30" height="6.667" fill="#FF9933"/><rect y="6.667" width="30" height="6.667" fill="#fff"/><rect y="13.333" width="30" height="6.667" fill="#138808"/><g transform="translate(15 10)" stroke="#000080" fill="none"><circle r="2.95" stroke-width=".3"/><circle r=".45" fill="#000080" stroke="none"/><g id="sp"><path d="M0 0V-2.9" stroke-width=".16"/></g></g></svg>
+ <p data-t="close">"If we do not shape the future of physiotherapy, who will?"</p>
+ <p style="font-size:15px;font-weight:500;opacity:.9">One India. One Vision. One Mission.</p>
+</div></section>
+
+<footer class="band"><div class="wrap small">
+ <p>Updated systematic review and meta-analysis, January 2015 – 30 September 2026 (PubMed, Google Scholar; PRISMA 2020; RoB 2; GRADE). Results are interim. Screening, extraction and figures were AI-assisted (Claude, Anthropic) and checked by the author. Census of India 2011. ARPA-H press release, 9 September 2026.</p>
+ <p>Contact: Jaivanth J., College of Physiotherapy, Sri Ramakrishna Institute of Paramedical Sciences, Coimbatore.</p>
+</div></footer>
+
+<script>
+{
+const T={
+ title:{en:'Revolutionising Care Through Tele-Physiotherapy: Empowering Communities, Building Inclusive Health',hi:'टेली-फिज़ियोथेरेपी से देखभाल में क्रांति: समुदायों का सशक्तिकरण, समावेशी स्वास्थ्य का निर्माण',ta:'தொலை-இயன்முறை மருத்துவம் மூலம் சிகிச்சையில் புரட்சி: சமூகங்களை வலுப்படுத்துதல், அனைவருக்குமான ஆரோக்கியத்தை உருவாக்குதல்'},
+ take:{en:'Tele-physiotherapy works as well as clinic care, and better than usual care.',hi:'टेली-फिज़ियोथेरेपी क्लिनिक की देखभाल जितनी ही असरदार है, और सामान्य देखभाल से बेहतर है।',ta:'தொலை-இயன்முறை மருத்துவம் மருத்துவமனை சிகிச்சையைப் போலவே பலனளிக்கிறது; வழக்கமான பராமரிப்பை விடச் சிறந்தது.'},
+ close:{en:'"If we do not shape the future of physiotherapy, who will?"',hi:'"अगर हम फिज़ियोथेरेपी का भविष्य नहीं गढ़ेंगे, तो कौन गढ़ेगा?"',ta:'"இயன்முறை மருத்துவத்தின் எதிர்காலத்தை நாம் வடிவமைக்காவிட்டால், யார் வடிவமைப்பார்கள்?"'},
+ speak:{en:'Sixty studies from sixteen countries show that tele-physiotherapy works as well as clinic care, and better than usual care, for pain and function. India leads in the number of studies, but only three were in rural communities. One vision, one mission: rehabilitation for every Indian.',hi:'सोलह देशों के साठ अध्ययनों से पता चलता है कि दर्द और कार्यक्षमता के लिए टेली-फिज़ियोथेरेपी क्लिनिक की देखभाल जितनी ही असरदार है, और सामान्य देखभाल से बेहतर है। भारत अध्ययनों की संख्या में आगे है, लेकिन केवल तीन अध्ययन ग्रामीण क्षेत्रों में हुए। एक दृष्टि, एक मिशन: हर भारतीय के लिए पुनर्वास।',ta:'பதினாறு நாடுகளைச் சேர்ந்த அறுபது ஆய்வுகள், வலி மற்றும் செயல்பாட்டிற்கு தொலை-இயன்முறை மருத்துவம் மருத்துவமனை சிகிச்சையைப் போலவே பலனளிக்கிறது என்றும், வழக்கமான பராமரிப்பை விடச் சிறந்தது என்றும் காட்டுகின்றன. ஆய்வுகளின் எண்ணிக்கையில் இந்தியா முன்னிலையில் உள்ளது, ஆனால் மூன்று ஆய்வுகள் மட்டுமே கிராமப்புறங்களில் நடந்தன. ஒரே பார்வை, ஒரே இலக்கு: ஒவ்வொரு இந்தியருக்கும் மறுவாழ்வு.'}};
+let lang='en';
+const setLang=l=>{lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][l]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+const lb=document.getElementById('listen');
+lb.addEventListener('click',()=>{const s=window.speechSynthesis;if(!s){lb.textContent='Audio not available';return}if(s.speaking){s.cancel();lb.textContent='▶ Listen';return}const u=new SpeechSynthesisUtterance(T.speak[lang]);u.lang={en:'en-IN',hi:'hi-IN',ta:'ta-IN'}[lang];u.rate=.95;const v=s.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));if(v)u.voice=v;u.onend=()=>lb.textContent='▶ Listen';s.speak(u);lb.textContent='■ Stop'});
+
+const D={f2f:{pain:{p:[.19,-.02,.41],s:[['Yuan 2025, China',-.05],['He 2025, China',-.14],['Menek 2025, Turkey',-.48],['Zhou 2024, China',.45],['Lovo 2024, Canada (rural)',.17],['Amarnath 2024, India',-.09],['Koch 2026, India',-.24],['Zhao 2026, China',.09],['Bhushan 2026, India',.83],['Zaidi 2025, Pakistan',.74],['Brazeiro 2025, Brazil',-.13],['Kamran 2025, Pakistan',.78],['Farooq 2025, Pakistan',.49],['Shi 2024, China',.12]]},
+ fun:{p:[.14,-.10,.38],s:[['Geng 2025, China',.13],['Yuan 2025, China',.01],['Wu 2026, China',-.13],['He 2025, China',-.06],['Menek 2025, Turkey',-1.31],['Zhou 2024, China',.01],['Lovo 2024, Canada (rural)',.34],['Amarnath 2024, India',-.07],['Koch 2026, India',-.37],['Zhao 2026, China',.29],['Akodu 2024, Nigeria',.06],['Zaidi 2025, Pakistan',1.12],['Brazeiro 2025, Brazil',.14],['Kamran 2025, Pakistan',1.02],['Farooq 2025, Pakistan',.44],['Shi 2024, China',.40]]}},
+ uc:{pain:{p:[.78,.33,1.23],s:[['Farrokhi 2026, Iran',.40],['Wang 2026, China',1.65],['Zhang 2025, China',1.08],['Feng 2025, China',1.65],['Mesa-Castrillon 2024, Australia (rural)',.68],['Santos 2024, Brazil',1.20],['Wang 2023, China',0],['Hou 2019, China',-.12],['Figueroa-Garcia 2025, Mexico',.67]]},
+ fun:{p:[.50,.22,.79],s:[['Farrokhi 2026, Iran',.27],['Wang 2026, China',.52],['Dajpratham 2025, Thailand',.73],['Figueroa-Garcia 2025, Mexico',1.18],['Zhang 2025, China',.17],['Feng 2025, China',1.31],['Mesa-Castrillon 2024, Australia (rural)',.48],['Santos 2024, Brazil',.50],['Wang 2023, China',.13],['Hou 2019, China',-.13],['Singh 2023, India (tele-yoga)',.45]]}}};
+let cmp='f2f',out='pain';const X=v=>((Math.max(-1.5,Math.min(1.5,v))+1.5)/3*100).toFixed(1)+'%';
+const col=()=>cmp==='f2f'?'var(--blue)':'var(--saff)';
+const drawF=()=>{const d=D[cmp][out];document.getElementById('forest').innerHTML=d.s.map(s=>'<div class="row"><span class="nm" title="'+s[0]+'">'+s[0]+'</span><span class="trk"><span class="z" style="left:'+X(0)+'"></span><span class="d" style="left:'+X(s[1])+';background:'+col()+'"></span></span><span class="val">'+s[1].toFixed(2)+'</span></div>').join('')+'<div class="row pool"><span>Pooled ('+d.s.length+' RCTs)</span><span class="trk"><span class="z" style="left:'+X(0)+'"></span><span class="ci" style="left:'+X(d.p[1])+';width:calc('+X(d.p[2])+' - '+X(d.p[1])+');background:'+col()+'"></span><span class="dm" style="left:'+X(d.p[0])+';background:'+col()+'"></span></span><span class="val">'+d.p[0].toFixed(2)+'</span></div>';
+ document.getElementById('verdict').textContent=cmp==='f2f'?'Comparable: 95% CI '+d.p[1].toFixed(2)+' to '+d.p[2].toFixed(2)+' crosses zero; no meaningful disadvantage for tele.':'Better: 95% CI '+d.p[1].toFixed(2)+' to '+d.p[2].toFixed(2)+' lies above zero.';
+ [['c-f2f',cmp==='f2f'],['c-uc',cmp==='uc'],['o-pain',out==='pain'],['o-fun',out==='fun']].forEach(([i,v])=>document.getElementById(i).setAttribute('aria-pressed',v))};
+document.getElementById('c-f2f').onclick=()=>{cmp='f2f';drawF()};document.getElementById('c-uc').onclick=()=>{cmp='uc';drawF()};
+document.getElementById('o-pain').onclick=()=>{out='pain';drawF()};document.getElementById('o-fun').onclick=()=>{out='fun';drawF()};drawF();
+
+const S=[[2,0,'J&K',0],[2,1,'Punjab',2,0,0,'Das 2024, AIIMS Bathinda (teleconsultation = outpatient care, n=400); Kaur 2026, Fatehgarh Sahib/Patiala (tele-physio comparable, n=36)'],[3,1,'HP',0],[4,1,'Uttara-khand',0],[3,2,'Haryana',1,0,0,'Bhushan 2026, Gurugram–Delhi RCT (telerehab = conventional PT for low back pain, n=66)'],[4,2,'Delhi',1,0,0,'Chhabra 2018, New Delhi RCT (smartphone app reduced disability more, n=93)'],[6,2,'Sikkim',0],[8,2,'Arunachal',0],[2,3,'Rajasthan',0,0,1],[4,3,'UP',0,0,1],[5,3,'Bihar',0,0,1],[7,3,'Assam',1,0,0,'Koch 2026, Guwahati RCT (telerehab = in-person PT for knee OA, n=24)'],[8,3,'Nagaland',0],[1,4,'Gujarat',0],[3,4,'MP',0,0,1],[5,4,'Jharkhand',1,1,0,'Kumar 2026, rural catchment (72.8% rural; 75.1% reported symptom relief, n=257)'],[6,4,'W Bengal',0],[7,4,'Meghalaya',0],[8,4,'Manipur',0],[2,5,'Maharashtra',4,1,0,'Shah 2024 Mumbai (n=856, tele better than in-clinic); Sahu 2021 Thane–Mumbai (80% satisfied); Supe 2023 Aurangabad RCT; Mane 2026 Ahilyanagar, rural (91.2% said it saved time)'],[3,5,'Telangana',0],[4,5,'Chhattis-garh',0],[5,5,'Odisha',0,0,1],[7,5,'Tripura',0],[8,5,'Mizoram',0],[1,6,'Goa',0],[2,6,'Karnataka',4,0,0,'Singh V 2025 Belagavi; Kulkarni 2022 Dharwad RCT; Harihar 2025 Manipal; Singh J 2023 Bengaluru tele-yoga RCT'],[3,6,'Andhra',1,0,0,'Amarnath 2024, Chittoor RCT (remote = face-to-face PT, n=120; high risk of bias)'],[2,7,'Kerala',0],[3,7,'Tamil Nadu',1,1,0,'Subasri 2025, village communities (app-guided exercise improved knee OA pain and mobility, n=50)']];
+const C={"J&K":"JK","Punjab":"PB","HP":"HP","Uttara-khand":"UK","Haryana":"HR","Delhi":"DL","Sikkim":"SK","Arunachal":"AR","Rajasthan":"RJ","UP":"UP","Bihar":"BR","Assam":"AS","Nagaland":"NL","Gujarat":"GJ","MP":"MP","Jharkhand":"JH","W Bengal":"WB","Meghalaya":"ML","Manipur":"MN","Maharashtra":"MH","Telangana":"TG","Chhattis-garh":"CG","Odisha":"OD","Tripura":"TR","Mizoram":"MZ","Goa":"GA","Karnataka":"KA","Andhra":"AP","Kerala":"KL","Tamil Nadu":"TN"};const tg=document.getElementById('tiles');let h='';for(let r=0;r<8;r++)for(let c=0;c<9;c++){const s=S.find(x=>x[0]===c&&x[1]===r);if(!s){h+='<div class="tile e"></div>';continue}const n=s[3];h+='<button class="tile '+(n>=4?'n4':n>=2?'n2':n===1?'n1':'')+(s[5]?' gap':'')+'" aria-pressed="false" data-i="'+S.indexOf(s)+'" aria-label="'+s[2].replace('-','')+'">'+C[s[2]]+(n?'<b>'+n+'</b>':'')+(s[4]?'<i></i>':'')+'</button>'}
+tg.innerHTML=h;const si=document.getElementById('stinfo');
+tg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const s=S[+b.dataset.i];si.innerHTML='';const t=document.createElement('b');t.textContent=s[2].replace('-','')+': ';si.append(t,document.createTextNode(s[3]?s[3]+' stud'+(s[3]>1?'ies':'y')+'. '+(s[6]||''):(s[5]?'No study yet, although this is one of India\'s most rural and populous states. A priority for rural trials.':'No included study yet.')))});
+
+const M=[['Tele-physiotherapy (video / phone)',.86,.88,1,'Established and reachable: 17 RCTs show it is as effective as face-to-face care.'],['WhatsApp / app home exercise',.72,.76,1,'Low cost, works on basic smartphones; supported by several included trials.'],['Smartphone CNN pose analysis',.44,.64,0,'Needs only a phone camera; evidence is emerging. Try the demo below.'],['AI-tailored exercise plans',.36,.55,0,'Promising early trials; needs validation and supervision.'],['Wearable sensors',.52,.45,0,'Useful for monitoring adherence; cost and charging limit rural use.'],['Virtual reality',.58,.30,0,'Good evidence in some conditions, but headsets are costly.'],['Robotics / exoskeletons',.74,.16,0,'Established in hospitals; far from rural reach because of cost and operators.'],['Supervisory AI',.16,.40,0,'Now a funded field (ARPA-H ADVOCATE, Sep 2026); not yet tested in rehabilitation.'],['Digital twins',.12,.22,0,'Experimental: a virtual model of a patient to test a plan.'],['DNA-guided exercise',.08,.08,0,'Gene–exercise links (e.g. ACTN3, ACE) are research associations, not a clinical test.']];
+const mx=document.getElementById('mx');mx.insertAdjacentHTML('beforeend',M.map((m,i)=>'<button class="dot'+(m[3]?' hl':'')+'" aria-pressed="false" aria-label="'+m[0]+'" data-i="'+i+'" style="left:'+m[1]*100+'%;top:'+(1-m[2])*100+'%"></button>').join(''));
+const mi=document.getElementById('mxinfo');mx.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mx.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const m=M[+b.dataset.i];mi.innerHTML='';const t=document.createElement('b');t.textContent=m[0]+'. ';mi.append(t,document.createTextNode(m[4]))});
+
+const g=document.getElementById('sp');if(g){for(let a=15;a<360;a+=15){const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#sp');u.setAttribute('transform','rotate('+a+')');g.parentNode.appendChild(u)}}
+}
+</script>
+</body>
+</html>
